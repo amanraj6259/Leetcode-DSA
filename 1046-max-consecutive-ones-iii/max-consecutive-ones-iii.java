@@ -10,16 +10,21 @@ class Solution {
             if(nums[r]==0)
             {
                 count++;
+                sum++;
             }
+            sum+=nums[r];
             while(count>k)
             {
                 if(nums[l]==0)
                 {
                     count--;
+                    sum--;
                 }
+                sum-=nums[l];
                 l++;
             }
-            maxi=Math.max(maxi,r-l+1);
+           // maxi=Math.max(maxi,r-l+1);
+            maxi=Math.max(maxi,sum);
          }
          return maxi;
         
